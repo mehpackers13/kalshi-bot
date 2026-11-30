@@ -1,16 +1,16 @@
-# Strategy Lab — 2026-11-30T01:15:00Z
+# Strategy Lab — 2026-11-30T14:42:45Z
 
-329346 settled markets (329209 with executable candle quotes), 7828 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 230542 markets; the newest 98804 were held out and never used to pick a rule.
+336744 settled markets (336607 with executable candle quotes), 7838 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 235720 markets; the newest 101024 were held out and never used to pick a rule.
 
-**Rules passing all four gates: 11.** A rule must clear:
+**Rules passing all four gates: 10.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 7828 rules tested together (cutoff p<=0.02636). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 7838 rules tested together (cutoff p<=0.02668). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-11 rules cleared gates 1, 2 and 4; 11 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 100.
+10 rules cleared gates 1, 2 and 4; 10 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 107.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
@@ -30,13 +30,13 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXSVNPLTOTAL YES-price 10%-30% buy NO | 6 | +22.8 | [+19.1, +26.6] | None | 24.2 | — (0) | 0 | ·YY· |  |
 | series:KXAUTBUNDESGAME YES-price 70%-90% buy YES | 6 | +22.7 | [+19.1, +26.3] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXEFLCUP1HTOTAL YES-price 70%-90% buy YES | 7 | +21.1 | [+18.9, +23.4] | None | 21.14 | — (0) | 0 | ·YY· |  |
-| series:KXELHGAME YES-price 10%-30% buy NO | 5 | +22.8 | [+18.8, +26.8] | None | None | — (0) | 0 | ·YY· |  |
-| series:KXLOWTSAN YES-price 70%-90% buy YES | 6 | +20.8 | [+17.3, +24.4] | None | None | — (0) | 0 | ·YY· |  |
+| series:KXUEFANLFTTS YES-price 70%-90% buy YES | 5 | +21.2 | [+17.7, +24.7] | 21.2 | None | +9.6 (8) | 0 | ·YY· |  |
 | series:KXLNBELITEGAME YES-price 10%-30% buy NO | 9 | +20.6 | [+16.9, +24.2] | 20.0 | None | — (0) | 0 | ·YY· |  |
 | series:KXAFCON1HTOTAL YES-price 70%-90% buy YES | 7 | +21.0 | [+16.8, +25.2] | 21.0 | None | +5.5 (6) | 0 | ·YY· |  |
 | series:KXBRASILEIROGAME YES-price 70%-90% buy YES | 5 | +20.0 | [+16.8, +23.2] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXBRENTW YES-price 70%-90% buy YES | 8 | +20.1 | [+16.6, +23.5] | 21.3 | None | — (0) | 0 | ·YY· |  |
 | series:KXNASDAQDUD YES-price 70%-90% buy YES | 6 | +21.2 | [+16.6, +25.7] | None | None | — (0) | 0 | ·YY· |  |
-| series:KXSHLGAME YES-price 10%-30% buy NO | 6 | +20.5 | [+16.6, +24.4] | None | None | — (0) | 0 | ·YY· |  |
-| series:KXTACAPORTSPREAD YES-price 30%-70% buy NO | 12 | +33.0 | [+16.5, +49.5] | 33.04 | None | — (0) | 6.3e-05 | ·YY· |  |
+| series:KXTACAPORTSPREAD YES-price 30%-70% buy NO | 12 | +33.0 | [+16.5, +49.5] | 33.14 | None | — (0) | 6.3e-05 | ·YY· |  |
 | series:KXTRUMPSAY YES-price 70%-90% buy YES | 5 | +18.2 | [+15.8, +20.5] | None | None | — (0) | 0 | ·YY· |  |
+| series:KXALLSVENSKANTOTAL YES-price 10%-30% buy NO | 17 | +16.9 | [+15.5, +18.3] | 17.5 | 16.55 | — (0) | 0 | ·YY· |  |
+| series:KXMIDTERMMOV YES-price 10%-30% buy NO | 15 | +16.6 | [+15.3, +18.0] | None | 16.65 | -82.8 (8) | 0 | ·YY· |  |

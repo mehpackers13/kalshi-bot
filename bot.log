@@ -118419,3 +118419,42 @@ Total modelable markets evaluated: 0
 [2026-12-02 04:42:47 ET] [INFO] Positions snapshot: 5 open position(s)
 [2026-12-02 04:42:47 ET] [WARN] Drawdown stop active — scan aborted
 [2026-12-02 04:42:47 ET] [INFO] Scan job complete
+[2026-12-02 06:39:56 ET] [INFO] Morning report job starting
+[2026-12-02 06:39:56 ET] [INFO] Kalshi API key auth OK ✅  balance: $7.39
+[2026-12-02 06:39:56 ET] [INFO] ============================================================
+[2026-12-02 06:39:56 ET] [INFO] Morning report starting
+[2026-12-02 06:39:56 ET] [INFO] cleanup_stale_positions disabled (ORDERS_ENABLED=False)
+[2026-12-02 06:39:56 ET] [INFO] Running morning self-improvement analysis
+[2026-12-02 06:39:56 ET] [INFO] Self-improvement: 0 model adjustments made
+[2026-12-02 06:39:56 ET] [INFO] No ANTHROPIC_API_KEY — skipping AI brain
+[2026-12-02 06:39:56 ET] [INFO] Scanning for pre-market opportunities...
+[2026-12-02 06:40:36 ET] [WARN] SCAN_MAX_PAGES reached; far-dated markets truncated
+[2026-12-02 06:40:36 ET] [INFO] Fetched 78179 open markets via close-window feed across 80 pages
+[2026-12-02 06:40:37 ET] [INFO]   price model: ETH-USD spot=1663.58 target=1500.00 touch vol=65% T=714h → P=0.576
+[2026-12-02 06:40:37 ET] [INFO]   EDGE FOUND: KXETHMINY-27JAN01-1500 | implied=45.5% true=57.6% edge=+12.1% dir=YES conf=22
+[2026-12-02 06:40:37 ET] [INFO]   price model: ETH-USD spot=1663.58 target=1250.00 touch vol=65% T=714h → P=0.122
+[2026-12-02 06:40:37 ET] [INFO]   price model: ETH-USD spot=1663.58 target=1000.00 touch vol=65% T=714h → P=0.006
+[2026-12-02 06:40:37 ET] [INFO]   price model: BTC-USD spot=59568.23 target=55000.00 touch vol=46% T=714h → P=0.542
+[2026-12-02 06:40:37 ET] [INFO]   price model: BTC-USD spot=59568.23 target=50000.00 touch vol=46% T=714h → P=0.181
+[2026-12-02 06:40:37 ET] [INFO]   price model: BTC-USD spot=59568.23 target=45000.00 touch vol=46% T=714h → P=0.032
+[2026-12-02 06:40:37 ET] [INFO]   price model: BTC-USD spot=59568.23 target=40000.00 touch vol=46% T=714h → P=0.002
+[2026-12-02 06:40:37 ET] [INFO]   price model: BTC-USD spot=59568.23 target=65000.00 touch vol=46% T=714h → P=0.505
+[2026-12-02 06:40:37 ET] [INFO]   price model: ^GSPC spot=7404.20 target=6845.50 expiry vol=27% T=709h → P=0.836
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^NDX spot=27523.77 target=25249.85 expiry vol=41% T=706h → P=0.750
+[2026-12-02 06:40:38 ET] [INFO]   EDGE FOUND: KXNASDAQ100POS-26DEC31H1600-T25249.85 | implied=84.5% true=75.0% edge=-9.5% dir=NO conf=23
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=7600.00 expiry vol=27% T=706h → P=0.353
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=7500.00 expiry vol=27% T=706h → P=0.419
+[2026-12-02 06:40:38 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7500 | implied=54.0% true=41.9% edge=-12.1% dir=NO conf=20
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=7400.00 expiry vol=27% T=706h → P=0.488
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=7300.00 expiry vol=27% T=706h → P=0.558
+[2026-12-02 06:40:38 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7300 | implied=71.0% true=55.8% edge=-15.2% dir=NO conf=22
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=7100.00 expiry vol=27% T=706h → P=0.693
+[2026-12-02 06:40:38 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7100 | implied=83.0% true=69.3% edge=-13.6% dir=NO conf=20
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=7000.00 expiry vol=27% T=706h → P=0.755
+[2026-12-02 06:40:38 ET] [INFO]   price model: ^GSPC spot=7404.20 target=6900.00 expiry vol=27% T=706h → P=0.810
+[2026-12-02 06:40:38 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T6900 | implied=91.0% true=81.0% edge=-10.0% dir=NO conf=20
+[2026-12-02 06:40:38 ET] [INFO] Pre-market watch: 6 markets flagged
+[2026-12-02 06:40:39 ET] [INFO] [Discord] Morning report sent
+[2026-12-02 06:40:39 ET] [INFO] Morning report complete
+[2026-12-02 06:40:39 ET] [INFO] ============================================================
+[2026-12-02 06:40:39 ET] [INFO] Morning report job complete

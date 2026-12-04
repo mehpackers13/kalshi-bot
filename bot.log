@@ -118645,3 +118645,55 @@ Total modelable markets evaluated: 0
 [2026-12-04 15:40:32 ET] [INFO] Positions snapshot: 5 open position(s)
 [2026-12-04 15:40:33 ET] [WARN] Drawdown stop active — scan aborted
 [2026-12-04 15:40:33 ET] [INFO] Scan job complete
+[2026-12-04 16:40:22 ET] [INFO] Morning report job starting
+[2026-12-04 16:40:22 ET] [INFO] Kalshi API key auth OK ✅  balance: $7.39
+[2026-12-04 16:40:22 ET] [INFO] ============================================================
+[2026-12-04 16:40:22 ET] [INFO] Morning report starting
+[2026-12-04 16:40:22 ET] [INFO] cleanup_stale_positions disabled (ORDERS_ENABLED=False)
+[2026-12-04 16:40:22 ET] [INFO] Running morning self-improvement analysis
+[2026-12-04 16:40:22 ET] [INFO] Self-improvement: 0 model adjustments made
+[2026-12-04 16:40:22 ET] [INFO] No ANTHROPIC_API_KEY — skipping AI brain
+[2026-12-04 16:40:22 ET] [INFO] Scanning for pre-market opportunities...
+[2026-12-04 16:41:02 ET] [WARN] SCAN_MAX_PAGES reached; far-dated markets truncated
+[2026-12-04 16:41:02 ET] [INFO] Fetched 77393 open markets via close-window feed across 80 pages
+[2026-12-04 16:41:02 ET] [INFO]   price model: ^GSPC spot=7288.30 target=6300.01 touch vol=27% T=662h → P=0.051
+[2026-12-04 16:41:02 ET] [INFO]   price model: ETH-USD spot=1528.13 target=750.00 touch vol=60% T=656h → P=0.000
+[2026-12-04 16:41:02 ET] [INFO]   price model: ETH-USD spot=1528.13 target=1250.00 touch vol=60% T=656h → P=0.220
+[2026-12-04 16:41:02 ET] [INFO]   EDGE FOUND: KXETHMINY-27JAN01-1250 | implied=38.5% true=22.0% edge=-16.5% dir=NO conf=24
+[2026-12-04 16:41:02 ET] [INFO]   price model: ETH-USD spot=1528.13 target=1000.00 touch vol=60% T=656h → P=0.010
+[2026-12-04 16:41:02 ET] [INFO]   EDGE FOUND: KXETHMINY-27JAN01-1000 | implied=14.5% true=1.0% edge=-13.5% dir=NO conf=20
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=45000.00 touch vol=60% T=656h → P=0.665
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=40000.00 touch vol=60% T=656h → P=0.249
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXBTCMINY-27JAN01-40000.00 | implied=37.5% true=24.9% edge=-12.6% dir=NO conf=22
+[2026-12-04 16:41:03 ET] [INFO]   price model: SOL-USD spot=61.52 target=60.00 touch vol=71% T=656h → P=0.898
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXSOLMINY-SOL-26DEC31-6000 | implied=69.0% true=89.8% edge=+20.8% dir=YES conf=21
+[2026-12-04 16:41:03 ET] [INFO]   price model: ETH-USD spot=1528.13 target=1250.00 touch vol=60% T=656h → P=0.220
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXETHMINMON-ETH-26DEC31-125000 | implied=35.5% true=22.0% edge=-13.5% dir=NO conf=19
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=47500.00 touch vol=60% T=656h → P=0.918
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=45000.00 touch vol=60% T=656h → P=0.665
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=42500.00 touch vol=60% T=656h → P=0.434
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXBTCMINMON-BTC-26DEC31-4250000 | implied=57.5% true=43.4% edge=-14.1% dir=NO conf=20
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=67500.00 touch vol=60% T=656h → P=0.041
+[2026-12-04 16:41:03 ET] [INFO]   price model: BTC-USD spot=48308.04 target=65000.00 touch vol=60% T=656h → P=0.070
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=6845.50 expiry vol=27% T=651h → P=0.790
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXINXPOS-26DEC31H1900-T6845.5 | implied=88.5% true=79.0% edge=-9.5% dir=NO conf=23
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^NDX spot=26872.40 target=25249.85 expiry vol=41% T=648h → P=0.691
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXNASDAQ100POS-26DEC31H1600-T25249.85 | implied=81.0% true=69.1% edge=-11.9% dir=NO conf=23
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^NDX spot=26872.40 target=22800.01 touch vol=41% T=648h → P=0.144
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=7600.00 expiry vol=27% T=648h → P=0.273
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=7500.00 expiry vol=27% T=648h → P=0.336
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=7400.00 expiry vol=27% T=648h → P=0.404
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7400 | implied=51.5% true=40.4% edge=-11.1% dir=NO conf=20
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=7300.00 expiry vol=27% T=648h → P=0.477
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7300 | implied=59.5% true=47.7% edge=-11.8% dir=NO conf=20
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=7100.00 expiry vol=27% T=648h → P=0.624
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7100 | implied=81.0% true=62.4% edge=-18.6% dir=NO conf=22
+[2026-12-04 16:41:03 ET] [INFO]   price model: ^GSPC spot=7288.30 target=7000.00 expiry vol=27% T=648h → P=0.694
+[2026-12-04 16:41:03 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7000 | implied=80.5% true=69.4% edge=-11.1% dir=NO conf=20
+[2026-12-04 16:41:04 ET] [INFO]   price model: ^GSPC spot=7288.30 target=6900.00 expiry vol=27% T=648h → P=0.759
+[2026-12-04 16:41:04 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T6900 | implied=84.0% true=75.9% edge=-8.1% dir=NO conf=20
+[2026-12-04 16:41:04 ET] [INFO] Pre-market watch: 8 markets flagged
+[2026-12-04 16:41:04 ET] [INFO] [Discord] Morning report sent
+[2026-12-04 16:41:04 ET] [INFO] Morning report complete
+[2026-12-04 16:41:04 ET] [INFO] ============================================================
+[2026-12-04 16:41:04 ET] [INFO] Morning report job complete

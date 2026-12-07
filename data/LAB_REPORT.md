@@ -1,16 +1,16 @@
-# Strategy Lab — 2026-12-07T01:09:58Z
+# Strategy Lab — 2026-12-07T14:30:37Z
 
-400504 settled markets (400355 with executable candle quotes), 8284 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 280352 markets; the newest 120152 were held out and never used to pick a rule.
+403492 settled markets (403343 with executable candle quotes), 8297 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 282444 markets; the newest 121048 were held out and never used to pick a rule.
 
-**Rules passing all four gates: 9.** A rule must clear:
+**Rules passing all four gates: 10.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 8284 rules tested together (cutoff p<=0.02764). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 8297 rules tested together (cutoff p<=0.02764). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-10 rules cleared gates 1, 2 and 4; 9 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 124.
+10 rules cleared gates 1, 2 and 4; 10 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 124.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
@@ -19,8 +19,9 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXLIGAPORTUGAL2GAME YES-price 30%-70% buy NO | 5 | +37.2 | [+33.6, +40.8] | None | 37.2 | +15.2 (6) | 0 | ·YY· |  |
 | series:KXKLEAGUESPREAD YES-price 30%-70% buy NO | 5 | +36.8 | [+33.3, +40.3] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXVLEAGUE1SPREAD YES-price 30%-70% buy NO | 5 | +32.0 | [+29.3, +34.7] | None | None | — (0) | 0 | ·YY· |  |
-| family:KXECULP YES-price 70%-90% buy YES | 9 | +24.3 | [+22.8, +25.8] | None | 24.4 | — (0) | 0 | ·YY· |  |
-| series:KXECULPTOTAL YES-price 70%-90% buy YES | 9 | +24.3 | [+22.8, +25.8] | None | 24.4 | — (0) | 0 | ·YY· |  |
+| series:KXECULPSPREAD YES-price 30%-70% buy NO | 5 | +31.0 | [+28.7, +33.3] | None | None | — (0) | 0 | ·YY· |  |
+| family:KXECULP YES-price 70%-90% buy YES | 10 | +24.6 | [+23.2, +26.0] | 24.8 | 24.4 | — (0) | 0 | ·YY· |  |
+| series:KXECULPTOTAL YES-price 70%-90% buy YES | 10 | +24.6 | [+23.2, +26.0] | 24.8 | 24.4 | — (0) | 0 | ·YY· |  |
 | series:KXLOWTPHX YES-price 70%-90% buy YES | 5 | +24.6 | [+22.5, +26.7] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXEFLL1GAME YES-price 70%-90% buy YES | 5 | +23.4 | [+20.3, +26.5] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXVLEAGUE1TOTAL YES-price 70%-90% buy YES | 6 | +22.3 | [+20.2, +24.4] | None | 22.4 | — (0) | 0 | ·YY· |  |
@@ -37,6 +38,5 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | family:KXLIGAPORTUGAL2 YES-price 30%-70% buy NO | 5 | +31.1 | [+17.1, +45.1] | None | 31.1 | +14.7 (7) | 8.3e-06 | ·YY· |  |
 | series:KXLNBELITEGAME YES-price 10%-30% buy NO | 9 | +20.6 | [+16.9, +24.2] | None | 19.4 | — (0) | 0 | ·YY· |  |
 | series:KXAFCON1HTOTAL YES-price 70%-90% buy YES | 7 | +21.0 | [+16.8, +25.2] | 21.0 | None | +5.5 (6) | 0 | ·YY· |  |
+| series:KXWNBA1HWINNER YES-price 70%-90% buy YES | 7 | +19.6 | [+16.8, +22.4] | 19.57 | None | — (0) | 0 | ·YY· |  |
 | series:KXBRENTW YES-price 70%-90% buy YES | 8 | +20.1 | [+16.6, +23.5] | 21.3 | None | — (0) | 0 | ·YY· |  |
-| series:KXNBAPTSLEADER YES-price 10%-30% buy YES | 36 | +31.9 | [+16.3, +47.5] | None | 31.91 | -0.2 (12) | 4.1e-05 | ·YY· |  |
-| series:KXWNBA1HWINNER YES-price 70%-90% buy YES | 6 | +19.7 | [+16.3, +23.0] | 19.67 | None | — (0) | 0 | ·YY· |  |

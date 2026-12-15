@@ -1,25 +1,25 @@
-# Strategy Lab — 2026-12-14T15:09:53Z
+# Strategy Lab — 2026-12-15T12:55:20Z
 
-466185 settled markets (466028 with executable candle quotes), 8795 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 326329 markets; the newest 139856 were held out and never used to pick a rule.
+470994 settled markets (470837 with executable candle quotes), 8829 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 329695 markets; the newest 141299 were held out and never used to pick a rule.
 
-**Rules passing all four gates: 13.** A rule must clear:
+**Rules passing all four gates: 11.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 8795 rules tested together (cutoff p<=0.02860). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 8829 rules tested together (cutoff p<=0.02865). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-13 rules cleared gates 1, 2 and 4; 13 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 146.
+11 rules cleared gates 1, 2 and 4; 11 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 143.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
 |---|---|---|---|---|---|---|---|---|---|
-| series:KXMIDTERMMOV YES-price 30%-70% buy NO | 10 | +40.6 | [+36.0, +45.2] | None | 40.61 | — (0) | 0 | ·YY· |  |
 | series:KXKLEAGUESPREAD YES-price 30%-70% buy NO | 6 | +36.2 | [+33.0, +39.3] | 36.17 | None | — (0) | 0 | ·YY· |  |
 | series:KXSRBSLSPREAD YES-price 30%-70% buy NO | 5 | +35.4 | [+30.9, +39.9] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXVLEAGUE1SPREAD YES-price 30%-70% buy NO | 7 | +33.6 | [+29.9, +37.2] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXECULPSPREAD YES-price 30%-70% buy NO | 6 | +31.0 | [+29.1, +32.9] | None | None | — (0) | 0 | ·YY· |  |
+| series:KXCZEFNLSPREAD YES-price 30%-70% buy NO | 6 | +34.2 | [+28.9, +39.4] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXHIGHTSATX YES-price 70%-90% buy YES | 5 | +25.8 | [+23.9, +27.7] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXMLBGAME YES-price 70%-90% buy YES | 5 | +25.4 | [+23.2, +27.6] | 25.4 | None | — (0) | 0 | ·YY· |  |
 | series:KXTWEEDEDIVBTTS YES-price 70%-90% buy YES | 5 | +25.2 | [+22.6, +27.8] | None | None | — (0) | 0 | ·YY· |  |
@@ -27,16 +27,16 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXMLBGAME YES-price 10%-30% buy NO | 5 | +24.4 | [+22.2, +26.6] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXSERIEAGAME YES-price 70%-90% buy YES | 5 | +23.2 | [+21.3, +25.1] | None | None | -15.8 (5) | 0 | ·YY· |  |
 | series:KXEFLL1GAME YES-price 70%-90% buy YES | 5 | +23.4 | [+20.3, +26.5] | None | None | — (0) | 0 | ·YY· |  |
-| series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 5 | +23.4 | [+19.8, +27.0] | None | None | — (0) | 0 | ·YY· |  |
-| series:KXINDSLTOTAL YES-price 30%-70% buy NO | 5 | +37.2 | [+19.4, +55.0] | None | None | — (0) | 2.9e-05 | ·YY· |  |
 | series:KXWNBA2QTOTAL YES-price 70%-90% buy YES | 6 | +22.5 | [+19.2, +25.8] | 22.0 | None | — (0) | 0 | ·YY· |  |
 | series:KXAUTBUNDESGAME YES-price 70%-90% buy YES | 6 | +22.7 | [+19.1, +26.3] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXK2LEAGUEGAME YES-price 70%-90% buy YES | 5 | +23.2 | [+19.0, +27.4] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXEFLCUP1H YES-price 10%-30% buy NO | 5 | +22.2 | [+19.0, +25.4] | None | 22.2 | — (0) | 0 | ·YY· |  |
-| series:KXAFCON1HTOTAL YES-price 70%-90% buy YES | 11 | +21.7 | [+18.9, +24.6] | 21.0 | None | — (0) | 0 | ·YY· |  |
 | series:KXEFLCUP1HTOTAL YES-price 70%-90% buy YES | 7 | +21.1 | [+18.9, +23.4] | None | 21.14 | — (0) | 0 | ·YY· |  |
 | series:KXAUTBUNDESTOTAL YES-price 70%-90% buy YES | 8 | +20.5 | [+18.7, +22.3] | None | 20.8 | -24.7 (7) | 0 | ·YY· |  |
 | series:KXSVNPLTOTAL YES-price 10%-30% buy NO | 7 | +21.7 | [+17.8, +25.6] | None | 22.67 | — (0) | 0 | ·YY· |  |
 | series:KXBRASILEIROGAME YES-price 70%-90% buy YES | 6 | +20.9 | [+17.7, +24.1] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXSUPERLIGGAME YES-price 70%-90% buy YES | 6 | +21.5 | [+17.7, +25.3] | None | None | — (0) | 0 | ·YY· |  |
+| series:KXMIDTERMMOV YES-price 30%-70% buy NO | 11 | +33.1 | [+17.5, +48.7] | None | 33.1 | — (0) | 2.2e-05 | ·YY· |  |
 | series:KXWNBA1HWINNER YES-price 70%-90% buy YES | 8 | +20.2 | [+17.4, +23.1] | 20.25 | None | — (0) | 0 | ·YY· |  |
+| series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 7 | +21.3 | [+17.2, +25.4] | None | 21.8 | +1.5 (6) | 0 | ·YY· |  |
+| series:KXHNLTOTAL YES-price 70%-90% buy YES | 6 | +18.8 | [+17.1, +20.6] | None | None | — (0) | 0 | ·YY· |  |

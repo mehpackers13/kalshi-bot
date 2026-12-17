@@ -1,16 +1,16 @@
-# Strategy Lab — 2026-12-17T14:09:11Z
+# Strategy Lab — 2026-12-17T20:39:45Z
 
-499049 settled markets (498892 with executable candle quotes), 9006 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 349334 markets; the newest 149715 were held out and never used to pick a rule.
+505613 settled markets (505456 with executable candle quotes), 9049 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 353929 markets; the newest 151684 were held out and never used to pick a rule.
 
-**Rules passing all four gates: 16.** A rule must clear:
+**Rules passing all four gates: 20.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 9006 rules tested together (cutoff p<=0.02853). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 9049 rules tested together (cutoff p<=0.02853). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-16 rules cleared gates 1, 2 and 4; 16 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 154.
+20 rules cleared gates 1, 2 and 4; 20 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 160.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
@@ -21,6 +21,7 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXCZEFNLSPREAD YES-price 30%-70% buy NO | 6 | +34.2 | [+28.9, +39.4] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXHIGHTSATX YES-price 70%-90% buy YES | 5 | +25.8 | [+23.9, +27.7] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXMLBGAME YES-price 70%-90% buy YES | 5 | +25.4 | [+23.2, +27.6] | 25.4 | None | — (0) | 0 | ·YY· |  |
+| series:KXNFLFIRSTTDTEAM YES-price 70%-90% buy YES | 5 | +26.2 | [+23.1, +29.3] | None | None | +7.8 (6) | 0 | ·YY· |  |
 | series:KXTWEEDEDIVBTTS YES-price 70%-90% buy YES | 5 | +25.2 | [+22.6, +27.8] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXLOWTPHX YES-price 70%-90% buy YES | 5 | +24.6 | [+22.5, +26.7] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXMLBGAME YES-price 10%-30% buy NO | 5 | +24.4 | [+22.2, +26.6] | 24.4 | None | — (0) | 0 | ·YY· |  |
@@ -39,4 +40,3 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXSUPERLIGGAME YES-price 70%-90% buy YES | 6 | +21.5 | [+17.7, +25.3] | None | None | +20.6 (5) | 0 | ·YY· |  |
 | series:KXMIDTERMMOV YES-price 30%-70% buy NO | 11 | +33.1 | [+17.5, +48.7] | None | 33.1 | — (0) | 2.2e-05 | ·YY· |  |
 | series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 7 | +21.3 | [+17.2, +25.4] | None | None | +1.5 (6) | 0 | ·YY· |  |
-| series:KXHNLTOTAL YES-price 70%-90% buy YES | 6 | +18.8 | [+17.1, +20.6] | None | None | +21.3 (6) | 0 | ·YY· |  |

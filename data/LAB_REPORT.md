@@ -1,20 +1,21 @@
-# Strategy Lab — 2026-12-21T22:05:18Z
+# Strategy Lab — 2026-12-22T03:40:41Z
 
-581314 settled markets (581143 with executable candle quotes), 9407 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 406919 markets; the newest 174395 were held out and never used to pick a rule.
+588352 settled markets (588181 with executable candle quotes), 9453 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 411846 markets; the newest 176506 were held out and never used to pick a rule.
 
-**Rules passing all four gates: 13.** A rule must clear:
+**Rules passing all four gates: 14.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 9407 rules tested together (cutoff p<=0.02930). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 9453 rules tested together (cutoff p<=0.02916). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-13 rules cleared gates 1, 2 and 4; 13 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 184.
+14 rules cleared gates 1, 2 and 4; 14 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 188.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
 |---|---|---|---|---|---|---|---|---|---|
+| series:KXNBATOTALPRECISE YES-price 30%-70% buy YES | 5 | +44.7 | [+40.0, +49.4] | None | 44.7 | -12.9 (15) | 0 | ·YY· |  |
 | series:KXKLEAGUESPREAD YES-price 30%-70% buy NO | 6 | +36.2 | [+33.0, +39.3] | 36.17 | None | — (0) | 0 | ·YY· |  |
 | series:KXAFCON1HSPREAD YES-price 30%-70% buy NO | 5 | +36.2 | [+31.2, +41.2] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXVLEAGUE1SPREAD YES-price 30%-70% buy NO | 8 | +34.5 | [+30.8, +38.2] | None | 34.4 | -25.4 (5) | 0 | ·YY· |  |
@@ -22,7 +23,7 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXCZEFNLSPREAD YES-price 30%-70% buy NO | 6 | +34.2 | [+28.9, +39.4] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXHIGHTSATX YES-price 70%-90% buy YES | 5 | +25.8 | [+23.9, +27.7] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXMLBGAME YES-price 70%-90% buy YES | 5 | +25.4 | [+23.2, +27.6] | 25.4 | None | — (0) | 0 | ·YY· |  |
-| series:KXNFLFIRSTTDTEAM YES-price 70%-90% buy YES | 5 | +26.2 | [+23.1, +29.3] | None | None | +12.2 (8) | 0 | ·YY· |  |
+| series:KXNFLFIRSTTDTEAM YES-price 70%-90% buy YES | 5 | +26.2 | [+23.1, +29.3] | None | None | +2.8 (9) | 0 | ·YY· |  |
 | series:KXTWEEDEDIVBTTS YES-price 70%-90% buy YES | 5 | +25.2 | [+22.6, +27.8] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXMLBGAME YES-price 10%-30% buy NO | 5 | +24.4 | [+22.2, +26.6] | 24.4 | None | — (0) | 0 | ·YY· |  |
 | series:KXHIGHTPHX YES-price 70%-90% buy YES | 5 | +25.6 | [+22.2, +29.0] | None | 25.6 | — (0) | 0 | ·YY· |  |
@@ -39,4 +40,3 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXWNBA1HWINNER YES-price 70%-90% buy YES | 9 | +20.2 | [+17.8, +22.7] | 20.22 | None | — (0) | 0 | ·YY· |  |
 | series:KXMIDTERMMOV YES-price 30%-70% buy NO | 11 | +33.1 | [+17.5, +48.7] | None | 33.1 | — (0) | 2.2e-05 | ·YY· |  |
 | series:KXEFLCUP1H YES-price 10%-30% buy NO | 9 | +20.1 | [+17.3, +22.9] | None | 22.2 | — (0) | 0 | ·YY· |  |
-| series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 7 | +21.3 | [+17.2, +25.4] | None | None | +7.1 (8) | 0 | ·YY· |  |

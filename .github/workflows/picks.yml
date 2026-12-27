@@ -13,6 +13,11 @@ concurrency:
   group: picks-snapshot
   cancel-in-progress: false
 
+# The Commit step pushes data/picks_log.csv back to main, which needs write access.
+# The repo's default GITHUB_TOKEN is read-only, so without this every push gets a 403.
+permissions:
+  contents: write
+
 jobs:
   snapshot:
     runs-on: ubuntu-latest

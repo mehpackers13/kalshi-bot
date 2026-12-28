@@ -1,7 +1,7 @@
-# Strategy Lab — 2026-12-28T02:10:48Z
+# Strategy Lab — 2026-12-28T12:00:22Z
 
-683953 settled markets (683770 with executable candle quotes), 9897 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 478767 markets; the newest 205186 were held out and never used to pick a rule.
+684861 settled markets (684678 with executable candle quotes), 9897 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 479402 markets; the newest 205459 were held out and never used to pick a rule.
 
 **Rules passing all four gates: 13.** A rule must clear:
 

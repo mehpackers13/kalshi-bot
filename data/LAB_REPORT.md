@@ -1,16 +1,16 @@
-# Strategy Lab — 2026-12-30T00:30:56Z
+# Strategy Lab — 2026-12-30T07:04:38Z
 
-704965 settled markets (704782 with executable candle quotes), 10031 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 493475 markets; the newest 211490 were held out and never used to pick a rule.
+707168 settled markets (706985 with executable candle quotes), 10065 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 495017 markets; the newest 212151 were held out and never used to pick a rule.
 
 **Rules passing all four gates: 16.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 10031 rules tested together (cutoff p<=0.02963). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 10065 rules tested together (cutoff p<=0.02983). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-16 rules cleared gates 1, 2 and 4; 16 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 220.
+16 rules cleared gates 1, 2 and 4; 16 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 216.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
@@ -36,7 +36,7 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXSVNPLTOTAL YES-price 10%-30% buy NO | 8 | +21.1 | [+17.6, +24.7] | None | 21.86 | — (0) | 0 | ·YY· |  |
 | series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 9 | +20.7 | [+17.4, +23.9] | 20.4 | None | +7.7 (9) | 0 | ·YY· |  |
 | series:KXATPSSPREAD YES-price 10%-30% buy NO | 6 | +20.7 | [+17.2, +24.1] | 20.67 | None | — (0) | 0 | ·YY· |  |
-| series:KXSUPERLIGGAME YES-price 70%-90% buy YES | 10 | +19.9 | [+17.0, +22.8] | 20.2 | 19.6 | +5.7 (6) | 0 | ·YY· |  |
+| series:KXSUPERLIGGAME YES-price 70%-90% buy YES | 10 | +19.9 | [+17.0, +22.8] | 20.2 | 19.6 | +8.1 (7) | 0 | ·YY· |  |
 | series:KXLOWTSEA YES-price 70%-90% buy YES | 5 | +21.6 | [+16.4, +26.8] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXCOUPEDEFRANCETOTAL YES-price 70%-90% buy YES | 7 | +19.7 | [+16.4, +23.0] | None | 19.71 | +5.7 (20) | 0 | ·YYY |  |
 | series:KXNCAAMBRACE YES-price 70%-90% buy YES | 5 | +23.0 | [+16.3, +29.7] | None | 23.0 | +6.0 (6) | 6.3e-12 | ·YY· |  |

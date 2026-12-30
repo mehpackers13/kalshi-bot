@@ -120807,3 +120807,22 @@ Total modelable markets evaluated: 0
 [2026-12-30 14:21:48 ET] [INFO] Positions snapshot: 5 open position(s)
 [2026-12-30 14:21:48 ET] [WARN] Drawdown stop active — scan aborted
 [2026-12-30 14:21:48 ET] [INFO] Scan job complete
+[2026-12-30 15:21:23 ET] [INFO] Morning report job starting
+[2026-12-30 15:21:23 ET] [INFO] Kalshi API key auth OK ✅  balance: $0.37
+[2026-12-30 15:21:23 ET] [INFO] ============================================================
+[2026-12-30 15:21:23 ET] [INFO] Morning report starting
+[2026-12-30 15:21:23 ET] [INFO] cleanup_stale_positions disabled (ORDERS_ENABLED=False)
+[2026-12-30 15:21:23 ET] [INFO] Running morning self-improvement analysis
+[2026-12-30 15:21:23 ET] [INFO] Self-improvement: 0 model adjustments made
+[2026-12-30 15:21:23 ET] [INFO] No ANTHROPIC_API_KEY — skipping AI brain
+[2026-12-30 15:21:23 ET] [INFO] Scanning for pre-market opportunities...
+[2026-12-30 15:21:53 ET] [INFO] Fetched 71475 open markets via close-window feed across 75 pages
+[2026-12-30 15:21:54 ET] [INFO]   price model: ^GSPC spot=7310.54 target=7300.00 expiry vol=26% T=26h → P=0.538
+[2026-12-30 15:21:54 ET] [INFO]   EDGE FOUND: KXINXDIRY-26DEC31H1600-T7300 | implied=63.5% true=53.8% edge=-9.7% dir=NO conf=20
+[2026-12-30 15:21:55 ET] [INFO]   price model: BTC-USD spot=48250.32 target=40000.00 expiry vol=90% T=778h → P=0.287
+[2026-12-30 15:21:55 ET] [INFO]   EDGE FOUND: KXBTCPRICE-40000-27JAN31 | implied=20.5% true=28.7% edge=+8.2% dir=YES conf=19
+[2026-12-30 15:21:55 ET] [INFO] Pre-market watch: 2 markets flagged
+[2026-12-30 15:21:55 ET] [INFO] [Discord] Morning report sent
+[2026-12-30 15:21:56 ET] [INFO] Morning report complete
+[2026-12-30 15:21:56 ET] [INFO] ============================================================
+[2026-12-30 15:21:56 ET] [INFO] Morning report job complete

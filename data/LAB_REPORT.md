@@ -1,7 +1,7 @@
-# Strategy Lab — 2026-12-31T00:17:37Z
+# Strategy Lab — 2026-12-31T06:56:11Z
 
-712193 settled markets (712010 with executable candle quotes), 10100 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 498535 markets; the newest 213658 were held out and never used to pick a rule.
+714190 settled markets (714007 with executable candle quotes), 10100 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 499932 markets; the newest 214258 were held out and never used to pick a rule.
 
 **Rules passing all four gates: 15.** A rule must clear:
 
@@ -29,14 +29,14 @@ A pass is a candidate for forward paper testing, not a proven edge, and never a 
 | series:KXCHNSLGAME YES-price 70%-90% buy YES | 5 | +23.8 | [+21.2, +26.4] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXK2LEAGUEGAME YES-price 70%-90% buy YES | 7 | +23.4 | [+20.5, +26.4] | None | 24.0 | — (0) | 0 | ·YY· |  |
 | series:KXAUTBUNDESGAME YES-price 70%-90% buy YES | 7 | +22.6 | [+19.5, +25.6] | None | None | — (0) | 0 | ·YY· |  |
-| series:KXMIDTERMMOV YES-price 30%-70% buy NO | 12 | +33.5 | [+19.3, +47.8] | None | 33.51 | — (0) | 2.6e-06 | ·YY· |  |
 | series:KXWNBA2QTOTAL YES-price 70%-90% buy YES | 6 | +22.5 | [+19.2, +25.8] | 22.5 | None | — (0) | 0 | ·YY· |  |
 | series:KXHNLTOTAL YES-price 70%-90% buy YES | 8 | +20.5 | [+17.9, +23.1] | None | None | +20.6 (7) | 0 | ·YY· |  |
 | series:KXWNBA1HWINNER YES-price 70%-90% buy YES | 9 | +20.2 | [+17.8, +22.7] | 20.22 | None | — (0) | 0 | ·YY· |  |
 | series:KXSVNPLTOTAL YES-price 10%-30% buy NO | 8 | +21.1 | [+17.6, +24.7] | None | 21.86 | — (0) | 0 | ·YY· |  |
-| series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 9 | +20.7 | [+17.4, +23.9] | 20.33 | None | +7.7 (9) | 0 | ·YY· |  |
+| series:KXSAUDIPLGAME YES-price 70%-90% buy YES | 9 | +20.7 | [+17.4, +23.9] | 20.86 | None | +7.7 (9) | 0 | ·YY· |  |
 | series:KXATPSSPREAD YES-price 10%-30% buy NO | 6 | +20.7 | [+17.2, +24.1] | 20.67 | None | — (0) | 0 | ·YY· |  |
 | series:KXSUPERLIGGAME YES-price 70%-90% buy YES | 10 | +19.9 | [+17.0, +22.8] | 20.2 | 19.6 | +8.1 (7) | 0 | ·YY· |  |
 | series:KXLOWTSEA YES-price 70%-90% buy YES | 5 | +21.6 | [+16.4, +26.8] | None | None | — (0) | 0 | ·YY· |  |
 | series:KXCOUPEDEFRANCETOTAL YES-price 70%-90% buy YES | 7 | +19.7 | [+16.4, +23.0] | None | 19.71 | +5.7 (20) | 0 | ·YYY |  |
 | series:KXNCAAMBRACE YES-price 70%-90% buy YES | 5 | +23.0 | [+16.3, +29.7] | None | 23.0 | +6.0 (6) | 6.3e-12 | ·YY· |  |
+| series:KXFRAPLWGAME YES-price 70%-90% buy YES | 5 | +20.2 | [+15.8, +24.6] | None | None | — (0) | 0 | ·YY· |  |

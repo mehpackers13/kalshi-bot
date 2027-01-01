@@ -1,16 +1,16 @@
-# Strategy Lab — 2027-01-01T00:35:06Z
+# Strategy Lab — 2027-01-01T07:27:01Z
 
-725050 settled markets (724867 with executable candle quotes), 10146 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
-Discovery used the oldest 507534 markets; the newest 217516 were held out and never used to pick a rule.
+726571 settled markets (726388 with executable candle quotes), 10148 rules tested (group x YES-price bucket x side, taker fees included, entry = first traded hourly candle ask/bid).
+Discovery used the oldest 508599 markets; the newest 217972 were held out and never used to pick a rule.
 
 **Rules passing all four gates: 14.** A rule must clear:
 
 1. **economic** — >=30 events, >=+1c/contract, 95% CI above 0, positive in both halves;
 2. **adverse selection** — still positive after 1c extra slippage;
-3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 10146 rules tested together (cutoff p<=0.02963). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
+3. **multiple comparisons** — Benjamini-Hochberg at q=0.10 over all 10148 rules tested together (cutoff p<=0.02982). Without this, ~1 rule in 20 clears a 95% CI by pure chance, so a larger history yields MORE fake edges, not fewer;
 4. **out of sample** — >=10 events in the held-out newest slice and >=+1c there too.
 
-14 rules cleared gates 1, 2 and 4; 14 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 215.
+14 rules cleared gates 1, 2 and 4; 14 of those survived the FDR correction. The old VWAP method, with no fees, spread, FDR or holdout, would have passed 216.
 A pass is a candidate for forward paper testing, not a proven edge, and never a live bet.
 
 | Rule | Events | Net c | 95% range | Older | Newer | Holdout (n) | p | Gates 1/2/3/4 | Pass |
